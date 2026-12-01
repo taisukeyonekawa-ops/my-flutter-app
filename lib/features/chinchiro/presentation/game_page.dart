@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import '../application/chinchiro_controller.dart';
+import '../application/screen_awake.dart';
 import '../domain/roll_kind.dart';
 import 'dice_face.dart';
 
@@ -26,10 +27,20 @@ class _GamePageState extends ConsumerState<GamePage> {
   bool _rolling = false;
   int _a = 3;
   int _b = 4;
+  late final ScreenAwake _awake;
+
+  @override
+  void initState() {
+    super.initState();
+    // ゲーム中は画面が暗くならないようにする。
+    _awake = ref.read(screenAwakeProvider);
+    _awake.enable();
+  }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _awake.disable();
     super.dispose();
   }
 
