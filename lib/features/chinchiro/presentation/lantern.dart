@@ -15,7 +15,7 @@ class Lantern extends StatelessWidget {
           width: width * 0.62,
           height: 14,
           decoration: BoxDecoration(
-            color: const Color(0xFF111111),
+            color: const Color(0xFF4A3426),
             borderRadius: BorderRadius.circular(3),
           ),
         );
